@@ -29,12 +29,13 @@ jobs:
           node-version: 20
 
       - name: Run Automated Tests (CI Gate)
+        working-directory: student-devops-frontend
         run: node --test tests/frontend.test.js
 
       - name: Prepare static artifact (Build)
         run: |
           mkdir -p dist
-          cp index.html app.js config.js dist/
+            cp student-devops-frontend/index.html student-devops-frontend/app.js student-devops-frontend/config.js dist/
 
       - name: Upload GitHub Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -81,6 +82,6 @@ jobs:
         if: env.DOCKERHUB_USERNAME != '' && env.DOCKERHUB_TOKEN != ''
         run: |
           SHORT_SHA=${GITHUB_SHA::7}
-          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:${SHORT_SHA} -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:stable .
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:${SHORT_SHA} -t ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:stable ./student-devops-frontend
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:${SHORT_SHA}
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/devops-lab-frontend:stable
