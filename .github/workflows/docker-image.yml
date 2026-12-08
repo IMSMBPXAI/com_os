@@ -29,18 +29,20 @@ jobs:
           node-version: 20
 
       - name: Run Automated Tests (CI Gate)
+        working-directory: ./student-devops-frontend
         run: node --test tests/frontend.test.js
 
       - name: Prepare static artifact (Build)
+        working-directory: ./student-devops-frontend
         run: |
           mkdir -p dist
           cp index.html app.js config.js dist/
 
       - name: Upload GitHub Pages artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './student-devops-frontend/dist'
 
   deploy:
     needs: build-and-test
